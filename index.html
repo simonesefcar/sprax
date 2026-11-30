@@ -29,6 +29,7 @@
   addEventListener('offline',()=>{document.getElementById('off').style.display='flex'});
   addEventListener('online',()=>location.reload());
   if(!navigator.onLine)document.getElementById('off').style.display='flex';
+  addEventListener('message',e=>{if(e.data==='sprax-reload')location.reload()});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
