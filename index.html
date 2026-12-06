@@ -164,8 +164,8 @@
   var unlocked=false, SRC=null;
   function okOrigin(o){return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(o)}
   function tell(m){if(SRC&&SRC.o)try{SRC.w.postMessage(m,SRC.o)}catch(e){}}
-  function give(){tell({t:'sprax-tok',tok:tok()||null})}
-  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred');LS.d('sx_pc');LS.d('sx_out');SS.d('sx_ok')}
+  function give(){var t=tok()||null;tell({t:'sprax-tok',tok:t,cache:t&&remembered()?LS.g('sx_cache'):null})}
+  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred');LS.d('sx_pc');LS.d('sx_out');SS.d('sx_ok');LS.d('sx_cache')}
   function forget(){var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide();give()}
 
   function post(o){return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
@@ -262,7 +262,8 @@
     var d=e.data;
     if(d.t==='sprax-hello'){SRC={w:e.source,o:e.origin};if(unlocked||!tok())give();else tell({t:'sprax-tok',wait:true})}
     else if(d.t==='sprax-store'&&typeof d.tok==='string'){clearDev();if(PC){LS.s('sx_dev',d.tok);LS.s('sx_pc','1');unlocked=true}else if(d.rem){LS.s('sx_dev',d.tok);unlocked=false;startSetPin()}else{SS.s('sx_dev',d.tok);unlocked=true}}
-    else if(d.t==='sprax-logout'){if(PC&&remembered()){LS.s('sx_out','1');SS.d('sx_ok');location.reload()}else{var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide()}}
+    else if(d.t==='sprax-cache'&&typeof d.d==='string'&&remembered()&&unlocked){LS.s('sx_cache',d.d)}
+    else if(d.t==='sprax-logout'){if(PC&&remembered()){LS.s('sx_out','1');SS.d('sx_ok');LS.d('sx_cache');location.reload()}else{var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide()}}
   });
 
   /* telefono: si riblocca dopo 30 secondi fuori dall'app */
