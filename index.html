@@ -161,11 +161,15 @@
   /* stato */
   function tok(){return LS.g('sx_dev')||SS.g('sx_dev')}
   function remembered(){return !!LS.g('sx_dev')}
+  function needLock(){var v=LS.g('sx_lk');if(v==='1')return true;if(v==='0')return false;return !PC}
   var unlocked=false, SRC=null;
   function okOrigin(o){return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(o)}
   function tell(m){if(SRC&&SRC.o)try{SRC.w.postMessage(m,SRC.o)}catch(e){}}
   function give(){var t=tok()||null;tell({t:'sprax-tok',tok:t,cache:t&&remembered()?LS.g('sx_cache'):null})}
-  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred');LS.d('sx_pc');LS.d('sx_out');SS.d('sx_ok');LS.d('sx_cache')}
+  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred');LS.d('sx_pc');LS.d('sx_out');SS.d('sx_ok');LS.d('sx_cache');LS.d('sx_lk');LS.d('sx_k')}
+  function ping(){if(!remembered())return;post({a:'ping',t:tok()}).then(function(r){if(!r)return;if(r.ok===false){revoked();return}if(!r.ok)return;
+    if(r.lk===true||r.lk===false)LS.s('sx_lk',r.lk?'1':'0');else LS.d('sx_lk');
+    var k=String(r.k||0),pk=LS.g('sx_k');if(pk===null)LS.s('sx_k',k);else if(k!==pk){LS.s('sx_k',k);if(unlocked)lockNow()}}).catch(function(){})}
   function forget(){var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide();give()}
 
   function post(o){return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
@@ -262,6 +266,7 @@
     var d=e.data;
     if(d.t==='sprax-hello'){SRC={w:e.source,o:e.origin};if(unlocked||!tok())give();else tell({t:'sprax-tok',wait:true})}
     else if(d.t==='sprax-store'&&typeof d.tok==='string'){clearDev();if(PC){LS.s('sx_dev',d.tok);LS.s('sx_pc','1');unlocked=true}else if(d.rem){LS.s('sx_dev',d.tok);unlocked=false;startSetPin()}else{SS.s('sx_dev',d.tok);unlocked=true}}
+    else if(d.t==='sprax-lk'&&remembered()){LS.s('sx_lk',d.on?'1':'0')}
     else if(d.t==='sprax-cache'&&typeof d.d==='string'&&remembered()&&unlocked){LS.s('sx_cache',d.d)}
     else if(d.t==='sprax-logout'){if(PC&&remembered()){LS.s('sx_out','1');SS.d('sx_ok');LS.d('sx_cache');location.reload()}else{var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide()}}
   });
@@ -270,16 +275,17 @@
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){SS.s('sx_hid',String(Date.now()));return}
     var h=Number(SS.g('sx_hid')||0);
-    if(!PC&&remembered()&&unlocked&&h&&Date.now()-h>LOCK_MS)lockNow();
+    if(!PC&&needLock()&&remembered()&&unlocked&&h&&Date.now()-h>LOCK_MS)lockNow();
+    if(remembered())ping();
     if(unlocked)SS.d('sx_hid');
   });
 
   /* avvio */
   if(remembered()){
     var hh=Number(SS.g('sx_hid')||0);
-    var ok=PC?!LS.g('sx_out'):(!!SS.g('sx_ok')&&!(hh&&Date.now()-hh>LOCK_MS));
+    var ok=LS.g('sx_out')?false:(!needLock()||(!!SS.g('sx_ok')&&(PC||!(hh&&Date.now()-hh>LOCK_MS))));
     if(ok){unlocked=true;SS.s('sx_ok','1')}else lockNow();
-    post({a:'ping',t:tok()}).then(function(r){if(r&&r.ok===false){revoked()}}).catch(function(){});
+    ping();setInterval(function(){if(!document.hidden)ping()},30000);
   } else unlocked=true;
 })();
 </script>
