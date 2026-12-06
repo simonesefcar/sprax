@@ -165,15 +165,16 @@
   function okOrigin(o){return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(o)}
   function tell(m){if(SRC&&SRC.o)try{SRC.w.postMessage(m,SRC.o)}catch(e){}}
   function give(){tell({t:'sprax-tok',tok:tok()||null})}
-  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred');LS.d('sx_pc')}
+  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred');LS.d('sx_pc');LS.d('sx_out');SS.d('sx_ok')}
+  function forget(){var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide();give()}
 
   function post(o){return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
 
   /* schermate */
   function show(id){['s-face','s-pin','s-offer','s-pw'].forEach(function(x){$(x).classList.toggle('on',x===id)});$('lk').classList.add('on')}
   function hide(){$('lk').classList.remove('on')}
-  function unlock(){unlocked=true;hide();give()}
-  function lockNow(){unlocked=false;if(PC){pwScreen();return}if(!LS.g('sx_pin')){startSetPin();return}pinScreen('unlock');if(fidOn())tryFace()}
+  function unlock(){unlocked=true;SS.s('sx_ok','1');LS.d('sx_out');hide();give()}
+  function lockNow(){unlocked=false;SS.d('sx_ok');if(PC){pwScreen();return}if(!LS.g('sx_pin')){startSetPin();return}pinScreen('unlock');if(fidOn())tryFace()}
 
   /* tastierino: risponde al tocco subito, come l'iPhone */
   function tap(b,n){b.addEventListener('pointerdown',function(e){e.preventDefault();b.classList.add('pr');setTimeout(function(){b.classList.remove('pr')},90);press(n)})}
@@ -214,7 +215,7 @@
     }).catch(function(){busy=false;v='';dots();msg('Non riesco a collegarmi, riprova','err')});
   }
   function revoked(){clearDev();unlocked=true;hide();give()}
-  $('b-forgot').addEventListener('click',function(){clearDev();unlocked=true;hide();give()});
+  $('b-forgot').addEventListener('click',forget);
 
   /* Face ID (passkey sul dispositivo) */
   function b64u(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -252,7 +253,7 @@
       else if(r&&r.err==='dev'){revoked()}
       else pwMsg('Non riesco a collegarmi, riprova','err')
     }).catch(function(){b.disabled=false;pwMsg('Non riesco a collegarmi, riprova','err')})});
-  $('b-pwout').addEventListener('click',function(){clearDev();unlocked=true;hide();give()});
+  $('b-pwout').addEventListener('click',forget);
 
   /* messaggi dall'app */
   addEventListener('message',function(e){
@@ -261,7 +262,7 @@
     var d=e.data;
     if(d.t==='sprax-hello'){SRC={w:e.source,o:e.origin};if(unlocked||!tok())give();else tell({t:'sprax-tok',wait:true})}
     else if(d.t==='sprax-store'&&typeof d.tok==='string'){clearDev();if(PC){LS.s('sx_dev',d.tok);LS.s('sx_pc','1');unlocked=true}else if(d.rem){LS.s('sx_dev',d.tok);unlocked=false;startSetPin()}else{SS.s('sx_dev',d.tok);unlocked=true}}
-    else if(d.t==='sprax-logout'){clearDev();unlocked=true;hide()}
+    else if(d.t==='sprax-logout'){if(PC&&remembered()){LS.s('sx_out','1');SS.d('sx_ok');location.reload()}else{var t=tok();if(t)post({a:'del',t:t}).catch(function(){});clearDev();unlocked=true;hide()}}
   });
 
   /* telefono: si riblocca dopo 30 secondi fuori dall'app */
@@ -269,10 +270,14 @@
     if(document.hidden){SS.s('sx_hid',String(Date.now()));return}
     var h=Number(SS.g('sx_hid')||0);
     if(!PC&&remembered()&&unlocked&&h&&Date.now()-h>LOCK_MS)lockNow();
+    if(unlocked)SS.d('sx_hid');
   });
 
   /* avvio */
-  if(remembered()){lockNow();
+  if(remembered()){
+    var hh=Number(SS.g('sx_hid')||0);
+    var ok=PC?!LS.g('sx_out'):(!!SS.g('sx_ok')&&!(hh&&Date.now()-hh>LOCK_MS));
+    if(ok){unlocked=true;SS.s('sx_ok','1')}else lockNow();
     post({a:'ping',t:tok()}).then(function(r){if(r&&r.ok===false){revoked()}}).catch(function(){});
   } else unlocked=true;
 })();
