@@ -8,29 +8,26 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SPrax">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-  html,body{margin:0;height:100%;background:#F3F4F7;overflow:hidden}
-  @media (prefers-color-scheme: dark){html,body{background:#0F1115}}
+  html,body{margin:0;height:100%;background:#F2F2F7;overflow:hidden}
+  @media (prefers-color-scheme: dark){html,body{background:#000000}}
   iframe{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;display:block}
   #off{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;font:16px -apple-system,system-ui,sans-serif;color:#5E6472;text-align:center;padding:24px}
   #off a{color:#D6001C;font-weight:600;text-decoration:none}
 
   /* ===== schermata di sblocco: tastierino stile iPhone su sfondo chiaro ===== */
-  #lk{position:fixed;inset:0;z-index:50;background:#F3F4F7;color:#1D1D1F;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:none}
+  #lk{position:fixed;inset:0;z-index:50;background:#F2F2F7;color:#1D1D1F;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:none}
   #lk *{touch-action:manipulation}
   #lk.on{display:block}
-  #lk::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 40px);background:linear-gradient(#F3F4F7 60%,rgba(243,244,247,0));z-index:1;pointer-events:none}
-  #lk svg.wv{position:absolute;left:-15%;width:130%;top:0;height:100%;pointer-events:none}
-  .w1{animation:dr 16s ease-in-out infinite alternate}
-  .w2{animation:dr 21s ease-in-out infinite alternate-reverse}
-  @keyframes dr{to{transform:translateX(-10%)}}
-  @media (prefers-reduced-motion:reduce){.w1,.w2{animation:none}}
+  #lk::before{content:'';position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(#F2F2F7 0%,rgba(242,242,247,.9) 18%,rgba(242,242,247,0) 100%);pointer-events:none;z-index:1}
+  #lk svg.wv{position:absolute;left:-15%;width:130%;top:0;height:100%;pointer-events:none;transform:translateZ(0);will-change:transform}
+  .lay{z-index:2}
   .lay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 24px calc(env(safe-area-inset-bottom,0px) + 24px);box-sizing:border-box}
   .lay.on{display:flex}
   .lkico{width:18px;height:18px;margin-bottom:10px}
