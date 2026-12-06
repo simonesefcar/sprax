@@ -20,17 +20,231 @@
   iframe{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;display:block}
   #off{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;font:16px -apple-system,system-ui,sans-serif;color:#5E6472;text-align:center;padding:24px}
   #off a{color:#D6001C;font-weight:600;text-decoration:none}
+
+  /* ===== schermata di sblocco ===== */
+  #lk{position:fixed;inset:0;z-index:50;background:#F7F7FA;color:#1D1D1F;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;display:none}
+  #lk.on{display:block}
+  #lk svg.wv{position:absolute;left:-15%;width:130%;top:0;height:100%;pointer-events:none}
+  .w1{animation:dr 16s ease-in-out infinite alternate}
+  .w2{animation:dr 21s ease-in-out infinite alternate-reverse}
+  @keyframes dr{to{transform:translateX(-10%)}}
+  @media (prefers-reduced-motion:reduce){.w1,.w2{animation:none}}
+  .lay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 24px calc(env(safe-area-inset-bottom,0px) + 24px);box-sizing:border-box}
+  .lay.on{display:flex}
+  .ttl{font-size:21px;font-weight:400;margin:0;letter-spacing:-.2px}
+  .sub{font-size:13px;color:#8E8E93;margin:6px 0 0;min-height:17px;line-height:1.3}
+  .sub.err{color:#FF3B30}
+  .sub.ok{color:#34C759}
+  .fid{width:64px;height:64px;color:#1D1D1F}
+  .fid.pulse{animation:pu 1.1s infinite}
+  @keyframes pu{50%{opacity:.3}}
+  .grow{flex:1}
+  .dots{display:flex;gap:16px;justify-content:center;margin:20px 0 34px}
+  .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #1D1D1F;box-sizing:border-box;transition:background .12s}
+  .dot.on{background:#1D1D1F}
+  .shake{animation:sh .4s}
+  @keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+  .kp{display:grid;grid-template-columns:repeat(3,82px);gap:14px 14px;justify-content:center}
+  .k{width:82px;height:60px;border-radius:999px;background:rgba(255,255,255,.72);border:.5px solid rgba(0,0,0,.05);color:#1D1D1F;font:inherit;font-size:28px;font-weight:300;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;cursor:pointer;transition:background .1s}
+  .k:active,.k.pr{background:#E3E1F8}
+  .k small{font-size:9px;letter-spacing:2px;margin-top:3px;font-weight:500;color:#8E8E93}
+  .k.nil{visibility:hidden}
+  .pl{height:46px;min-width:190px;padding:0 26px;border-radius:999px;background:rgba(255,255,255,.72);border:.5px solid rgba(0,0,0,.05);color:#1D1D1F;font:inherit;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+  .pl.b{color:#0071E3}
+  .pl.pri{background:#0071E3;color:#fff;border-color:#0071E3}
+  .pl.sm{height:40px;min-width:0;padding:0 18px;font-size:15px}
+  .pl:disabled{opacity:.5}
+  .pl svg{width:20px;height:20px}
+  .bar{display:flex;justify-content:space-between;width:100%;max-width:300px;margin-top:22px}
+  .stack{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .lnk{background:none;border:0;color:#8E8E93;font:inherit;font-size:13px;padding:8px;cursor:pointer;margin-top:6px}
+  .hid{visibility:hidden}
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbzvZudDKGF3iW-YIel6N9uCqBx_pFy53fOkgCwFBh9kG4tkm0d4PJohQgo5BLuDfRBX/exec" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="no-referrer"></iframe>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzvZudDKGF3iW-YIel6N9uCqBx_pFy53fOkgCwFBh9kG4tkm0d4PJohQgo5BLuDfRBX/exec" allow="clipboard-read; clipboard-write; fullscreen; publickey-credentials-get" referrerpolicy="no-referrer"></iframe>
 <div id="off"><b>Nessuna connessione</b><span>Le pratiche si aprono appena torna internet.</span><a href="">Riprova</a></div>
+
+<div id="lk" aria-live="polite">
+  <svg class="wv" viewBox="0 0 410 560" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+      <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C8CF0" stop-opacity=".32"/><stop offset="1" stop-color="#9B7CF0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9B7CF0" stop-opacity=".32"/><stop offset="1" stop-color="#7C8CF0" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g filter="url(#bl)">
+      <g class="w1">
+        <path d="M0 150 C70 110 140 110 205 150 S340 190 410 150 L410 -40 L0 -40Z" fill="url(#gt)"/>
+        <path d="M0 420 C70 390 140 390 205 420 S340 450 410 420 L410 600 L0 600Z" fill="url(#gb)"/>
+      </g>
+      <g class="w2">
+        <path d="M0 200 C80 230 150 230 205 200 S330 170 410 200 L410 -40 L0 -40Z" fill="#A99AF2" opacity=".10"/>
+        <path d="M0 380 C80 355 150 355 205 380 S330 405 410 380 L410 600 L0 600Z" fill="#8FA0F3" opacity=".10"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Face ID -->
+  <div class="lay" id="s-face">
+    <div class="grow"></div>
+    <p class="ttl" style="margin-bottom:28px">SPrax</p>
+    <svg class="fid" id="fidico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2M9 10v.01M15 10v.01M9.5 15a3.5 3.5 0 0 0 5 0M12 9v4h-1"/></svg>
+    <p class="sub" id="fmsg">Face ID</p>
+    <div class="grow"></div>
+    <div class="stack">
+      <button type="button" class="pl" id="b-code">Usa codice</button>
+      <button type="button" class="pl b" id="b-fid">Riprova Face ID</button>
+    </div>
+  </div>
+
+  <!-- codice -->
+  <div class="lay" id="s-pin">
+    <div class="grow" style="max-height:70px"></div>
+    <p class="ttl" id="ptitle">Inserisci il codice</p>
+    <p class="sub" id="pmsg"></p>
+    <div class="dots" id="dots"></div>
+    <div class="kp" id="kp"></div>
+    <div class="bar">
+      <button type="button" class="pl b sm" id="b-pfid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2M9 10v.01M15 10v.01M9.5 15a3.5 3.5 0 0 0 5 0M12 9v4h-1"/></svg>Face ID</button>
+      <button type="button" class="pl b sm" id="b-del">Cancella</button>
+    </div>
+    <button type="button" class="lnk" id="b-forgot">Ho dimenticato il codice</button>
+    <div class="grow"></div>
+  </div>
+
+  <!-- proposta Face ID -->
+  <div class="lay" id="s-offer">
+    <div class="grow"></div>
+    <svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2M9 10v.01M15 10v.01M9.5 15a3.5 3.5 0 0 0 5 0M12 9v4h-1"/></svg>
+    <p class="ttl" style="margin-top:22px">Sbloccare SPrax con Face ID?</p>
+    <p class="sub" id="omsg">Il codice resta valido se il Face ID non va.</p>
+    <div class="grow"></div>
+    <div class="stack">
+      <button type="button" class="pl pri" id="b-on">Attiva Face ID</button>
+      <button type="button" class="pl b" id="b-later">Non ora</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  addEventListener('offline',()=>{document.getElementById('off').style.display='flex'});
-  addEventListener('online',()=>location.reload());
-  if(!navigator.onLine)document.getElementById('off').style.display='flex';
-  addEventListener('message',e=>{if(e.data==='sprax-reload')location.reload()});
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(function(){
+  'use strict';
+  var EXEC='https://script.google.com/macros/s/AKfycbzvZudDKGF3iW-YIel6N9uCqBx_pFy53fOkgCwFBh9kG4tkm0d4PJohQgo5BLuDfRBX/exec';
+  var LOCK_MS=5*60*1000;
+  var $=function(i){return document.getElementById(i)};
+  var LS={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},d:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+  var SS={g:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},d:function(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+
+  /* connessione */
+  addEventListener('offline',function(){$('off').style.display='flex'});
+  addEventListener('online',function(){if(!$('lk').classList.contains('on'))location.reload()});
+  if(!navigator.onLine)$('off').style.display='flex';
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+
+  /* stato */
+  function tok(){return LS.g('sx_dev')||SS.g('sx_dev')}
+  function remembered(){return !!LS.g('sx_dev')}
+  var unlocked=false, SRC=null;
+  function okOrigin(o){return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(o)}
+  function tell(m){if(SRC&&SRC.o)try{SRC.w.postMessage(m,SRC.o)}catch(e){}}
+  function give(){tell({t:'sprax-tok',tok:tok()||null})}
+  function clearDev(){LS.d('sx_dev');SS.d('sx_dev');LS.d('sx_pin');LS.d('sx_cred')}
+
+  function post(o){return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
+
+  /* schermate */
+  function show(id){['s-face','s-pin','s-offer'].forEach(function(x){$(x).classList.toggle('on',x===id)});$('lk').classList.add('on')}
+  function hide(){$('lk').classList.remove('on')}
+  function unlock(){unlocked=true;hide();give()}
+  function lockNow(){unlocked=false;if(!LS.g('sx_pin')){startSetPin();return}if(fidOn())faceScreen(true);else pinScreen('unlock')}
+
+  /* tastierino */
+  var L={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'},N=6,v='',mode='unlock',first='',busy=false;
+  [1,2,3,4,5,6,7,8,9,null,0,null].forEach(function(n){var b=document.createElement('button');b.type='button';b.className='k';if(n===null){b.className='k nil';b.tabIndex=-1}else{b.innerHTML=n+(L[n]?'<small>'+L[n]+'</small>':'');b.setAttribute('aria-label',String(n));b.addEventListener('click',function(){press(String(n))})}$('kp').appendChild(b)});
+  function dots(){var d=$('dots');d.innerHTML='';for(var i=0;i<N;i++){var x=document.createElement('div');x.className='dot'+(i<v.length?' on':'');d.appendChild(x)}}
+  function msg(t,c){var m=$('pmsg');m.textContent=t||'';m.className='sub'+(c?' '+c:'')}
+  function shake(){var d=$('dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}
+  function pinScreen(m){mode=m;v='';first='';dots();
+    $('ptitle').textContent=m==='set'?'Scegli un codice':'Inserisci il codice';
+    msg(m==='set'?'6 cifre, ti servirà quando il Face ID non va':'');
+    $('b-pfid').classList.toggle('hid',m!=='unlock'||!fidOn());
+    $('b-forgot').classList.toggle('hid',m!=='unlock');
+    show('s-pin')}
+  function press(n){if(busy||v.length>=N)return;v+=n;dots();if(v.length===N)setTimeout(done,120)}
+  $('b-del').addEventListener('click',function(){if(busy)return;v=v.slice(0,-1);dots()});
+  addEventListener('keydown',function(e){if(!$('s-pin').classList.contains('on'))return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace'){v=v.slice(0,-1);dots()}});
+
+  function done(){
+    var code=v;
+    if(mode==='set'){
+      if(!first){first=code;v='';dots();$('ptitle').textContent='Ripeti il codice';msg('');return}
+      if(code!==first){first='';v='';dots();shake();$('ptitle').textContent='Scegli un codice';msg('I due codici non coincidono, riprova','err');return}
+      busy=true;msg('Salvo…');
+      post({a:'setpin',t:tok(),pin:code}).then(function(r){busy=false;
+        if(r&&r.ok){LS.s('sx_pin','1');afterPin()}
+        else if(r&&r.err==='dev'){revoked()}
+        else{first='';v='';dots();msg('Non riesco a salvarlo, riprova','err')}
+      }).catch(function(){busy=false;first='';v='';dots();msg('Non riesco a collegarmi, riprova','err')});
+      return}
+    busy=true;msg('Controllo…');
+    post({a:'pin',t:tok(),pin:code}).then(function(r){busy=false;v='';dots();
+      if(r&&r.ok){msg('');unlock()}
+      else if(r&&r.err==='pin'){shake();msg('Codice errato'+(r.left===1?', ultimo tentativo':', ne restano '+r.left),'err')}
+      else if(r&&(r.err==='revoked'||r.err==='dev')){revoked()}
+      else if(r&&r.err==='nopin'){LS.d('sx_pin');startSetPin()}
+      else msg('Non riesco a collegarmi, riprova','err')
+    }).catch(function(){busy=false;v='';dots();msg('Non riesco a collegarmi, riprova','err')});
+  }
+  function revoked(){clearDev();unlocked=true;hide();give()}
+  $('b-forgot').addEventListener('click',function(){clearDev();unlocked=true;hide();give()});
+
+  /* Face ID (passkey sul dispositivo) */
+  function b64u(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),b=new Uint8Array(r.length);for(var i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b}
+  function rnd(n){var b=new Uint8Array(n);crypto.getRandomValues(b);return b}
+  function fidOn(){return !!LS.g('sx_cred')&&!!window.PublicKeyCredential}
+  function fidAvail(){try{return window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable():Promise.resolve(false)}catch(e){return Promise.resolve(false)}}
+  var fidBusy=false;
+  function faceScreen(auto){$('fmsg').textContent='Face ID';$('fmsg').className='sub';$('fidico').classList.remove('pulse');show('s-face');if(auto)tryFace()}
+  function tryFace(){if(fidBusy)return;fidBusy=true;$('fidico').classList.add('pulse');$('fmsg').textContent='Face ID';$('fmsg').className='sub';
+    navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64u(LS.g('sx_cred')),transports:['internal','hybrid']}],userVerification:'required',timeout:60000}})
+    .then(function(c){fidBusy=false;$('fidico').classList.remove('pulse');if(c)unlock()})
+    .catch(function(e){fidBusy=false;$('fidico').classList.remove('pulse');$('fmsg').textContent=(e&&e.name==='NotAllowedError')?'Tocca Riprova Face ID':'Face ID non disponibile';$('fmsg').className='sub'+((e&&e.name==='NotAllowedError')?'':' err')})}
+  $('b-fid').addEventListener('click',tryFace);
+  $('b-code').addEventListener('click',function(){pinScreen('unlock')});
+  $('b-pfid').addEventListener('click',function(){faceScreen(true)});
+
+  /* primo accesso: codice e Face ID */
+  function startSetPin(){pinScreen('set')}
+  function afterPin(){fidAvail().then(function(ok){if(ok){$('omsg').textContent='Il codice resta valido se il Face ID non va.';$('omsg').className='sub';show('s-offer')}else unlock()})}
+  $('b-later').addEventListener('click',function(){unlock()});
+  $('b-on').addEventListener('click',function(){var b=this;b.disabled=true;
+    navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'SPrax'},user:{id:rnd(16),name:'simo',displayName:'Simo'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}})
+    .then(function(c){b.disabled=false;if(c){LS.s('sx_cred',b64u(c.rawId))}unlock()})
+    .catch(function(){b.disabled=false;$('omsg').textContent='Non sono riuscito ad attivarlo. Riprova o tocca Non ora.';$('omsg').className='sub err'})});
+
+  /* messaggi dall'app */
+  addEventListener('message',function(e){
+    if(e.data==='sprax-reload'){location.reload();return}
+    if(!okOrigin(e.origin)||!e.data||typeof e.data!=='object')return;
+    var d=e.data;
+    if(d.t==='sprax-hello'){SRC={w:e.source,o:e.origin};if(unlocked||!tok())give();else tell({t:'sprax-tok',wait:true})}
+    else if(d.t==='sprax-store'&&typeof d.tok==='string'){clearDev();if(d.rem){LS.s('sx_dev',d.tok);unlocked=false;startSetPin()}else{SS.s('sx_dev',d.tok);unlocked=true}}
+    else if(d.t==='sprax-logout'){clearDev();unlocked=true;hide()}
+  });
+
+  /* blocco dopo 5 minuti in background */
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){SS.s('sx_hid',String(Date.now()));return}
+    var h=Number(SS.g('sx_hid')||0);
+    if(remembered()&&unlocked&&h&&Date.now()-h>LOCK_MS)lockNow();
+  });
+
+  /* avvio */
+  if(remembered()){lockNow();
+    post({a:'ping',t:tok()}).then(function(r){if(r&&r.ok===false){revoked()}}).catch(function(){});
+  } else unlocked=true;
+})();
 </script>
 </body>
 </html>
